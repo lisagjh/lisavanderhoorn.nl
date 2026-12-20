@@ -1,0 +1,650 @@
+/* ==========================================================================
+   style.css — lisavanderhoorn.nl
+   Structure: reset → tokens → base → layout → components → utilities
+   Fonts: Schibsted Grotesk (headings), Figtree (body).
+   Load them in app.html, e.g.:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Schibsted+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+   (or self-host with @fontsource-variable/figtree and @fontsource/schibsted-grotesk)
+   ========================================================================== */
+
+@layer reset, tokens, base, layout, components, utilities;
+
+/* 1. Reset */
+@layer reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	* {
+		margin: 0;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+		scroll-behavior: smooth;
+		scroll-padding-top: 5rem; /* room for anchor links under the header */
+	}
+
+	body {
+		min-height: 100dvh;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
+	img,
+	picture,
+	video,
+	canvas,
+	svg {
+		display: block;
+		max-width: 100%;
+	}
+
+	img,
+	video {
+		height: auto;
+	}
+
+	input,
+	button,
+	textarea,
+	select {
+		font: inherit;
+		color: inherit;
+		letter-spacing: inherit;
+	}
+
+	button {
+		background: none;
+		border: 0;
+		padding: 0;
+		cursor: pointer;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	ul[role='list'],
+	ol[role='list'] {
+		list-style: none;
+		padding: 0;
+	}
+
+	p,
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		overflow-wrap: break-word;
+	}
+
+	summary {
+		cursor: pointer;
+	}
+
+	table {
+		border-collapse: collapse;
+	}
+
+	:target {
+		scroll-margin-top: 5rem;
+	}
+}
+
+/* 2. Design tokens (custom properties)*/
+@layer tokens {
+	:root {
+		/* Colour: palette */
+		--paper: #f5f2ec;
+		--paper-hover: #ece7db;
+		--surface: #ffffff;
+		--line: #d9d4c8;
+		--line-soft: #e3ddd0;
+		--ink: #16151a;
+		--ink-muted: #4a4852;
+		--ink-faint: #6b6975;
+		--on-ink-muted: #b9b6c2;
+
+		--blue: #2f3bff;
+		--blue-soft: #dad8fa;
+		--blue-on-dark: #dce0ff;
+		--lime: #d8f34e;
+		--coral: #ff9e7d;
+		--lilac: #c9c1ff;
+		--sand: #eadfc8;
+
+		/* Colour: semantic roles (use these in components) */
+		--color-bg: var(--paper);
+		--color-bg-hover: var(--paper-hover);
+		--color-surface: var(--surface);
+		--color-text: var(--ink);
+		--color-text-muted: var(--ink-muted);
+		--color-border: var(--line);
+		--color-border-soft: var(--line-soft);
+		--color-border-strong: var(--ink);
+		--color-accent: var(--blue);
+		--color-highlight: var(--lime);
+		--color-focus: var(--ink);
+		--color-selection: var(--lime);
+
+		/* Typography: families */
+		--font-display: 'Schibsted Grotesk', 'Figtree', system-ui, sans-serif;
+		--font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+		--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+		/* Typography: fluid scale (min, preferred, max) */
+		--text-sm: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem); /* 14–15 */
+		--text-base: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17–19 */
+		--text-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* 19–22 */
+		--text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem); /* 24–30 */
+		--text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); /* 28–40 */
+		--text-3xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); /* 36–56 */
+		--text-4xl: clamp(2.75rem, 1.4rem + 5.4vw, 6rem); /* 44–96 */
+		--text-5xl: clamp(3.5rem, 1rem + 10vw, 10rem); /* 56–160 */
+
+		--leading-tight: 1;
+		--leading-snug: 1.15;
+		--leading-normal: 1.55;
+		--leading-relaxed: 1.7;
+
+		--tracking-display: -0.035em;
+		--tracking-tight: -0.02em;
+
+		--weight-regular: 400;
+		--weight-medium: 500;
+		--weight-semibold: 600;
+		--weight-bold: 700;
+		--weight-black: 800;
+
+		/* Spacing: 4px base */
+		--space-1: 0.25rem;
+		--space-2: 0.5rem;
+		--space-3: 0.75rem;
+		--space-4: 1rem;
+		--space-5: 1.25rem;
+		--space-6: 1.5rem;
+		--space-8: 2rem;
+		--space-10: 2.5rem;
+		--space-12: 3rem;
+		--space-16: 4rem;
+		--space-20: 5rem;
+		--space-24: 6rem;
+		--space-32: 8rem;
+		--section-y: clamp(4rem, 3rem + 5vw, 7rem);
+
+		/* Layout */
+		--content-max: 1240px;
+		--prose-max: 42rem;
+		--gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
+
+		/* Radii */
+		--radius-sm: 6px;
+		--radius-md: 14px;
+		--radius-lg: 24px;
+		--radius-xl: 32px;
+		--radius-2xl: 40px;
+		--radius-pill: 999px;
+
+		/* Borders and shadows */
+		--border: 1px solid var(--color-border);
+		--border-soft: 1px solid var(--color-border-soft);
+		--border-strong: 1px solid var(--color-border-strong);
+		--shadow-card: 0 18px 40px rgb(22 21 26 / 0.08);
+		--shadow-lift: 0 24px 50px rgb(22 21 26 / 0.18);
+
+		/* Motion */
+		--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+		--ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
+		--dur-fast: 0.2s;
+		--dur-base: 0.3s;
+		--dur-slow: 0.8s;
+
+		/* Stacking */
+		--z-header: 50;
+		--z-overlay: 100;
+		--z-toast: 200;
+	}
+}
+
+/* 3. Base elements */
+@layer base {
+	body {
+		font-family: var(--font-body);
+		font-size: var(--text-base);
+		line-height: var(--leading-normal);
+		color: var(--color-text);
+		background: var(--color-bg);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		font-family: var(--font-display);
+		font-weight: var(--weight-bold);
+		letter-spacing: var(--tracking-display);
+		line-height: var(--leading-tight);
+		text-wrap: balance;
+	}
+
+	h1 {
+		font-size: var(--text-4xl);
+		line-height: 0.98;
+	}
+	h2 {
+		font-size: var(--text-3xl);
+	}
+	h3 {
+		font-size: var(--text-xl);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-tight);
+	}
+	h4 {
+		font-size: var(--text-lg);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-tight);
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	strong,
+	b {
+		font-weight: var(--weight-semibold);
+	}
+
+	small {
+		font-size: var(--text-sm);
+	}
+
+	hr {
+		border: 0;
+		border-top: var(--border);
+	}
+
+	::selection {
+		background: var(--color-selection);
+		color: var(--ink);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-focus);
+		outline-offset: 3px;
+	}
+
+	/* Long-form content (blog posts) */
+	.prose {
+		max-width: var(--prose-max);
+		font-size: var(--text-base);
+		line-height: var(--leading-relaxed);
+	}
+	.prose > * + * {
+		margin-top: var(--space-6);
+	}
+	.prose h2 {
+		font-size: var(--text-2xl);
+		margin-top: var(--space-12);
+	}
+	.prose h3 {
+		margin-top: var(--space-8);
+	}
+	.prose a {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.prose code:not(pre code) {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		background: var(--paper-hover);
+		padding: 0.1em 0.45em;
+		border-radius: var(--radius-sm);
+	}
+	.prose pre {
+		font-family: var(--font-mono);
+		font-size: var(--text-sm);
+		line-height: 1.75;
+		background: var(--ink);
+		color: var(--paper);
+		padding: var(--space-6);
+		border-radius: var(--radius-lg);
+		overflow-x: auto;
+	}
+	.prose blockquote {
+		border-left: 4px solid var(--color-accent);
+		padding-left: var(--space-6);
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		line-height: 1.25;
+		letter-spacing: var(--tracking-tight);
+	}
+}
+
+/* 4. Layout */
+@layer layout {
+	.wrap {
+		width: 100%;
+		max-width: var(--content-max);
+		margin-inline: auto;
+		padding-inline: var(--gutter);
+	}
+
+	.section {
+		padding-block: var(--section-y);
+	}
+
+	/* Vertical rhythm between children */
+	.stack > * + * {
+		margin-top: var(--stack-gap, var(--space-6));
+	}
+
+	/* Wrapping flex row */
+	.cluster {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--cluster-gap, var(--space-4));
+	}
+
+	/* Auto-fit grid: set --min to change the minimum column width */
+	.grid-auto {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 15rem), 100%), 1fr));
+		gap: var(--grid-gap, var(--space-5));
+	}
+}
+
+/*  5. Components */
+@layer components {
+	/* Buttons: pill shape, blue by default */
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-3);
+		padding: 1rem 1.75rem;
+		border-radius: var(--radius-pill);
+		background: var(--color-accent);
+		color: #fff;
+		font-weight: var(--weight-semibold);
+		font-size: 1.0625rem;
+		line-height: 1;
+		min-height: 3rem;
+		transition:
+			background var(--dur-fast) ease,
+			color var(--dur-fast) ease,
+			transform var(--dur-fast) ease;
+	}
+	.btn:hover {
+		background: var(--ink);
+		color: var(--paper);
+	}
+	.btn svg {
+		transition: transform var(--dur-fast) ease;
+	}
+	.btn:hover svg {
+		transform: translateX(4px);
+	}
+	.btn--sm {
+		padding: 0.6875rem 1.25rem;
+		font-size: 0.9375rem;
+		min-height: 2.75rem;
+	}
+	.btn--ghost {
+		background: transparent;
+		color: var(--ink);
+		box-shadow: inset 0 0 0 2px var(--ink);
+	}
+	.btn--ghost:hover {
+		background: var(--ink);
+		color: var(--paper);
+	}
+	.btn--lime {
+		background: var(--lime);
+		color: var(--ink);
+	}
+	.btn--lime:hover {
+		background: #fff;
+		color: var(--ink);
+	}
+
+	/* Text link with an underline that wipes in on hover */
+	.link {
+		background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1.5px;
+		transition: background-size var(--dur-base) ease;
+		padding-bottom: 2px;
+	}
+	.link:hover,
+	.link:focus-visible,
+	.link[aria-current='page'] {
+		background-size: 100% 1.5px;
+	}
+
+	/* Marker highlight behind a phrase (e.g. "dezelfde handen") */
+	.marker {
+		background: linear-gradient(var(--lime), var(--lime)) no-repeat left center;
+		background-size: 100% 100%;
+		padding-inline: 0.2em;
+		border-radius: 0.18em;
+		box-decoration-break: clone;
+		-webkit-box-decoration-break: clone;
+	}
+
+	/* Cards */
+	.card {
+		background: var(--color-surface);
+		border: var(--border-soft);
+		border-radius: var(--radius-lg);
+		padding: var(--space-8);
+	}
+	.card--lift {
+		transition:
+			transform var(--dur-base) ease,
+			box-shadow var(--dur-base) ease;
+	}
+	.card--lift:hover {
+		transform: translateY(-6px);
+		box-shadow: var(--shadow-card);
+	}
+
+	/* Small label / badge */
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		padding: 0.5625rem 1rem;
+		border-radius: var(--radius-pill);
+		background: var(--surface);
+		border: var(--border-soft);
+		font-size: var(--text-sm);
+		font-weight: var(--weight-medium);
+	}
+
+	/* List row used for work and notes: hover tint + title nudge */
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-6);
+		padding: var(--space-6) var(--space-2);
+		border-top: var(--border-strong);
+		transition: background var(--dur-base) ease;
+	}
+	.row:hover {
+		background: var(--color-bg-hover);
+	}
+	.row__title {
+		font-family: var(--font-display);
+		font-weight: var(--weight-bold);
+		letter-spacing: var(--tracking-tight);
+		transition: transform var(--dur-base) var(--ease-out);
+	}
+	.row:hover .row__title {
+		transform: translateX(12px);
+	}
+
+	/* Forms */
+	.label {
+		display: block;
+		margin-bottom: var(--space-2);
+		font-size: 0.9375rem;
+		font-weight: var(--weight-semibold);
+	}
+	.field {
+		width: 100%;
+		min-height: 3rem;
+		padding: 0.75rem 1rem;
+		background: var(--surface);
+		border: 1px solid #c9c3b3;
+		border-radius: var(--radius-md);
+		transition:
+			border-color var(--dur-fast) ease,
+			box-shadow var(--dur-fast) ease;
+	}
+	.field::placeholder {
+		color: var(--ink-faint);
+	}
+	.field:focus {
+		outline: none;
+		border-color: var(--ink);
+		box-shadow: 0 0 0 3px var(--blue-soft);
+	}
+	input[type='checkbox'],
+	input[type='radio'] {
+		accent-color: var(--ink);
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	/* FAQ via <details> */
+	.faq {
+		border-top: var(--border-strong);
+	}
+	.faq summary {
+		list-style: none;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--space-6);
+		padding: var(--space-6) var(--space-1);
+		min-height: 2.75rem;
+	}
+	.faq summary::-webkit-details-marker {
+		display: none;
+	}
+	.faq[open] .faq__icon {
+		transform: rotate(45deg);
+	}
+	.faq__icon {
+		transition: transform var(--dur-base) ease;
+	}
+}
+
+/* 6. Motion helpers */
+@layer utilities {
+	@keyframes fade-up {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	@keyframes draw-marker {
+		from {
+			background-size: 0% 100%;
+		}
+		to {
+			background-size: 100% 100%;
+		}
+	}
+
+	/* Page-load entrance: add .enter and optionally --delay */
+	.enter {
+		animation: fade-up var(--dur-slow) var(--ease-out) backwards;
+		animation-delay: var(--delay, 0s);
+	}
+
+	/* Marker that draws itself in on load */
+	.marker--draw {
+		animation: draw-marker 0.9s var(--ease-out) 0.6s backwards;
+	}
+
+	/* Scroll reveal (progressive enhancement, Chromium for now) */
+	@supports (animation-timeline: view()) {
+		.reveal {
+			animation: fade-up linear backwards;
+			animation-timeline: view();
+			animation-range: entry 5% entry 28%;
+		}
+	}
+
+	/* Accessibility helpers */
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+	.skip-link {
+		position: absolute;
+		left: var(--space-4);
+		top: -4rem;
+		z-index: var(--z-toast);
+		padding: var(--space-3) var(--space-5);
+		background: var(--ink);
+		color: var(--paper);
+		border-radius: var(--radius-pill);
+		transition: top var(--dur-fast) ease;
+	}
+	.skip-link:focus {
+		top: var(--space-4);
+	}
+
+	/* Simple text helpers */
+	.text-muted {
+		color: var(--color-text-muted);
+	}
+	.text-balance {
+		text-wrap: balance;
+	}
+	.nowrap {
+		white-space: nowrap;
+	}
+
+	/* Respect reduced motion */
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			animation-delay: 0s !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}

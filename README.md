@@ -1,30 +1,56 @@
-# lisavanderhoorn.nl
+# sv
 
-Een moderne, interactieve en toegankelijke persoonlijke website gebouwd met Astro.
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-> Momenteel werk ik aan een nieuwe versie in SvelteKit!
+## Creating a project
 
-## 📌 Over dit project
+If you're seeing this, you've probably already done this step. Congrats!
 
-🌐 [Live Site](https://lisavanderhoorn.nl/)
+```sh
+# create a new project
+npx sv create my-app
+```
 
-Deze site is mijn portfolio, blog, digital gardem; mijn digital home. Op mijn website vind je meer informatie over mij en mijn werk, en kan je wat blog posts lezen.
+To recreate this project with the same configuration:
 
-## 🚀 Features
+```sh
+# recreate this project
+npx sv@1.11.0 create --template minimal --types ts --add prettier eslint enhanced-img mdsvex="plugins:anchors,code-blocks,external-links,figures,page-data,toc" --install npm ./
+```
 
-- 🎨 Animaties met CSS en GSAP
-- ✨ Blog met markdown files met Astro's content collections
-- 📱 Mobile-first design
+## Adding features
 
-## 🛠️ Tech Stack
+Add features to your project with `sv add`:
 
-- Astro
-- Vercel
-- GSAP
+```sh
+npx sv add
+```
 
-## 🛣️ Roadmap 
+For example, to add Tailwind CSS:
 
-- [ ] Opnieuw bouwen in SvelteKit
-- [ ] Mdsvex implementeren in nieuwe versie
-- [ ] Filters op blog posts toevoegen
-- [ ] Nieuw ontwerp maken + implementeren
+```sh
+npx sv add tailwindcss
+```
+
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
+
+> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
