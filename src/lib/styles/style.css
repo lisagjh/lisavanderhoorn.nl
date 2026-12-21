@@ -434,6 +434,25 @@
 		background-size: 100% 1.5px;
 	}
 
+	/* button look link */
+	.link-pill {
+		padding: 0.5625rem 1rem;
+		border: var(--border);
+		border-radius: var(--radius-lg);
+		border-color: var(--weight-black);
+		background-color: transparent;
+		transition: var(--dur-base) ease-in-out;
+
+		&:hover {
+			text-decoration: none;
+			background-color: var(--ink);
+			color: var(--paper);
+			background-size: 0;
+			border: var(--border);
+		}
+	}
+
+
 	/* Marker highlight behind a phrase (e.g. "dezelfde handen") */
 	.marker {
 		background: linear-gradient(var(--lime), var(--lime)) no-repeat left center;
